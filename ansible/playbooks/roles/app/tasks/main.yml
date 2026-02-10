@@ -1,0 +1,37 @@
+- name: Create app directory
+  file:
+    path: /opt/myapp
+    state: directory
+    mode: "0755"
+
+- name: Deploy app script
+  copy:
+    dest: /opt/myapp/app.py
+    mode: "0755"
+    content: |
+      from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    class Handler(BaseHTTPRequestHandler):
+          def do_GET(self):
+              self.send_response(200)
+              self.end_headers()
+              self.wfile.write(b"Hello from Ansible App!")
+
+             HTTPServer(("0.0.0.0", 3000), Handler).serve_forever()
+
+- name: Install python
+  yum:
+    name: python3
+    state: present
+
+- name: Deploy systemd service
+  template:
+    src: app.service.j2
+    dest: /etc/systemd/system/myapp.service
+
+- name: Start app service
+  systemd:
+    name: myapp
+    state: started
+    enabled: yes
+    daemon_reload: yes

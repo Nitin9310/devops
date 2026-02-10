@@ -1,0 +1,8 @@
+- name: Configure Ec2 instance
+  hosts: tag_Enviorment_dev
+  become: true
+
+  roles:
+    - app
+    - common
+    - nginx

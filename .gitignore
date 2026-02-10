@@ -1,0 +1,9 @@
+*.retry
+*.log
+*.pem
+*.key
+.vault_pass
+.env
+.terraform/
+terraform.tfstate
+terraform.tfstate.*

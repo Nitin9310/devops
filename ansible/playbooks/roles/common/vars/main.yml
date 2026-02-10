@@ -1,0 +1,5 @@
+commman_packages:
+  - git
+  - curl
+  - vim
+  - unzip

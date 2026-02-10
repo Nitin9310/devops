@@ -1,0 +1,20 @@
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - ap-south-1
+
+filters:
+  tag:Environment: dev
+  instance-state-name: running
+
+keyed_groups:
+ - key: tag.Role
+   prefix: role  
+ - key: tag.environment
+   prefix: env
+
+hostnames:
+  - instance-id
+
+compose:
+  ansible_connection: amazon.aws.aws_ssm

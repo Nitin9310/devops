@@ -1,0 +1,13 @@
+- name: Test SSM connectivity
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Ping via SSM
+      ping:
+
+- name: Test dynamic inventory via SSM
+  hosts: role_web
+  gather_facts: false
+  tasks:
+    - name: Ping instances
+      ping:

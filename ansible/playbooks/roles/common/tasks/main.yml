@@ -1,0 +1,25 @@
+# Update OS
+
+# Install base packages
+
+# Set timezone
+
+# Enable SSM-friendly defaults
+
+- name: Update all packages
+  yum:
+    name: "*"
+    state: latest
+
+- name: install packages
+  yum:
+    name:
+      - git
+      - curl
+      - unzip
+      - vim
+    state: present
+
+- name: set timezone
+  timezone:
+    name: Asia/Kolkata
